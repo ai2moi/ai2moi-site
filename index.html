@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai2moi conseil IA</title>
+<meta name="description" content="ai2moi accompagne les entreprises dans l'usage concret de l'IA : diagnostic, mise en place de Claude, formation des équipes et skills sur mesure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : vitrine d'un cabinet de conseil IA, direct, concret, rassurant
+   IDEA la charte ai2moi : fonds marine, grand « 2 » corail, cartes de prompts et vignettes vidéo
+   PICTURE un poste de travail relié aux mails et à l'agenda, puis la journée d'une assistante de direction
+   COLOUR marine #1E2A44 dominant, blanc, corail #FF7A59 en accent, teinte corail pâle
+   TYPE Inter 800 pour les titres et le logo, Inter 400 pour le texte
+   LAYOUT bandeau marine avec titre et image ; sections alternées pleine largeur ; formulaire en une colonne ; tout s'empile sous 600px */
+:root{color-scheme:light dark;--navy:#1E2A44;--coral:#FF7A59;--cd:light-dark(#C9462A,#FF8F73);--bg:light-dark(#ffffff,#121a2c);--ink:light-dark(#1E2A44,#E9ECF3);--soft:light-dark(#F3F5F9,#1a2438);--tint:light-dark(#FFF1EC,#231f2c);--muted:light-dark(#56627C,#AEB7C9);--line:light-dark(#D5DAE4,#2C3850);--deep:light-dark(#1E2A44,#0c1220);--field:light-dark(#ffffff,#0f1626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(52px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn-c{background:var(--coral);color:#1E2A44}
+.btn-c:hover{background:#ff8f73}
+.btn-o{border-color:currentColor;background:transparent;color:inherit}
+.w2{color:var(--coral);font-size:1.3em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px max(5vw,16px);border-bottom:1px solid #2C3850}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none;color:#fff;line-height:1}
+.nav ul{display:flex;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:#C9D0DE;padding:8px 0;display:inline-block}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ai2moi, accueil">ai<span class="w2">2</span>moi</a>
+    <ul>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#cas">Cas concret</a></li>
+      <li><a href="#videos">Vidéos</a></li>
+      <li><a href="#methode">Méthode</a></li>
+    </ul>
+    <a class="btn btn-c" href="#contact">Être recontacté</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800}
+.hero .lead{color:#C9D0DE;margin-top:20px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero ul.pts{list-style:none;margin:32px 0 0;padding:24px 0 0;border-top:1px solid #34425f;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.hero ul.pts b{display:block;color:var(--coral);font-size:17px;line-height:1.2}
+.hero ul.pts span{font-size:14px;color:#C9D0DE;line-height:1.4;display:block;margin-top:4px}
+.big2{position:absolute;right:-6vw;bottom:-22vw;font-weight:900;font-size:clamp(380px,48vw,760px);line-height:1;color:var(--coral);opacity:.13;pointer-events:none;user-select:none}
+.stage{position:relative;padding:0 0 64px}
+.stage .scene{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.stage .scene svg{display:block;width:100%;height:auto}
+.chip{position:absolute;background:#fff;color:var(--navy);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 18px 40px -16px #000;width:min(250px,48%)}
+.chip b{display:block;font-size:13px;margin-bottom:4px}
+.chip.a{left:-14px;bottom:0;animation:float 6s ease-in-out infinite}
+.chip.b{right:-10px;bottom:-10px}
+.chip .tag{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:6px}
+.chip em{font-style:normal;color:#C9462A;font-weight:600}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:640px}}
+@media(max-width:560px){.hero ul.pts{grid-template-columns:minmax(0,1fr)}.chip.b{display:none}.chip.a{left:8px;width:min(260px,80%)}}
+</style>
+<section class="hero band" id="top">
+  <div class="big2" aria-hidden="true">2</div>
+  <div class="wrap">
+    <div>
+      <h1>L'IA au travail dans vos équipes, pas seulement en démo</h1>
+      <p class="lead">ai2moi accompagne les entreprises qui veulent gagner du temps avec l'IA&nbsp;: nous identifions les tâches à confier à Claude, nous le connectons à vos outils et nous formons vos équipes sur leurs vrais dossiers.</p>
+      <div class="cta">
+        <a class="btn btn-c" href="#contact">Être recontacté</a>
+        <a class="btn btn-o" href="#videos">Voir nos démos</a>
+      </div>
+      <ul class="pts">
+        <li><b>Vos outils</b><span>Gmail, Outlook, agendas, Drive</span></li>
+        <li><b>Vos métiers</b><span>Prompts et skills sur mesure</span></li>
+        <li><b>Vos règles</b><span>Confidentialité cadrée dès le départ</span></li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="scene"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img"><defs><clipPath id="clip-guide"><rect width="640" height="240" rx="22"/></clipPath></defs><g clip-path="url(#clip-guide)"><rect width="640" height="240" fill="#F3F5F9"/><ellipse cx="320" cy="120" rx="260" ry="100" fill="#FFD9CC" opacity="1"/><rect x="0" y="210" width="640" height="8" fill="#DDE1EA"/><rect x="166" y="70" width="12" height="86" rx="6" fill="#B9C2D6"/><rect x="164" y="150" width="72" height="11" rx="5" fill="#B9C2D6"/><rect x="196" y="161" width="8" height="49" fill="#B9C2D6"/><rect x="174" y="206" width="52" height="6" rx="3" fill="#B9C2D6"/><rect x="191" y="66" width="18" height="16" rx="5" fill="#C68863"/><path d="M170 150 L170 96 Q170 78 188 78 L212 78 Q230 78 230 96 L230 150Z" fill="#1E2A44"/><path d="M177 82 Q173 28 200 29 Q227 28 223 82 L214 82 Q218 50 200 44 Q182 50 186 82Z" fill="#2B1E1A"/><circle cx="200" cy="52" r="20" fill="#C68863"/><path d="M179 51 Q180 29 200 30 Q220 29 221 51 Q206 38 179 51Z" fill="#2B1E1A"/><path d="M224 92 Q243.0 164 262 146" stroke="#1E2A44" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="262" cy="146" r="7" fill="#C68863"/><path d="M224 92 Q250.0 168 276 150" stroke="#1E2A44" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="276" cy="150" r="7" fill="#C68863"/><rect x="130" y="150" width="250" height="12" rx="4" fill="#1E2A44"/><rect x="144" y="162" width="9" height="60" fill="#1E2A44"/><rect x="357" y="162" width="9" height="60" fill="#1E2A44"/><rect x="250" y="78.7" width="115" height="71.3" rx="7" fill="#1E2A44"/><rect x="259" y="87.7" width="97" height="53.3" rx="3" fill="#2E3D5E"/><rect x="268" y="98.7" width="51.75" height="6" rx="3" fill="#FF7A59"/><rect x="268" y="111.7" width="69.0" height="5" rx="2.5" fill="#B9C2D6"/><rect x="268" y="122.7" width="57.5" height="5" rx="2.5" fill="#B9C2D6"/><rect x="238" y="146" width="139" height="6" rx="3" fill="#B9C2D6"/><g transform="rotate(0 479.0 59.14)"><rect x="450" y="40" width="58" height="38.28" rx="5" fill="#FFFFFF" stroke="#DDE1EA" stroke-width="2"/><path d="M453 43 L479.0 62.2024 L505 43" stroke="#FF7A59" stroke-width="4" fill="none" stroke-linejoin="round"/></g><rect x="530" y="92" width="58" height="52.2" rx="7" fill="#FFFFFF" stroke="#DDE1EA" stroke-width="2"/><rect x="530" y="92" width="58" height="13.572000000000001" rx="7" fill="#1E2A44"/><rect x="530" y="101.396" width="58" height="4.176" fill="#1E2A44"/><rect x="540.0" y="110.792" width="10.0" height="11.484" rx="3" fill="#DDE1EA"/><rect x="554.0" y="110.792" width="10.0" height="11.484" rx="3" fill="#DDE1EA"/><rect x="568.0" y="110.792" width="10.0" height="11.484" rx="3" fill="#DDE1EA"/><rect x="540.0" y="126.452" width="10.0" height="11.484" rx="3" fill="#DDE1EA"/><rect x="554.0" y="126.452" width="10.0" height="11.484" rx="3" fill="#FF7A59"/><rect x="568.0" y="126.452" width="10.0" height="11.484" rx="3" fill="#DDE1EA"/><rect x="440" y="140" width="56" height="62" rx="6" fill="#FFFFFF" stroke="#DDE1EA" stroke-width="2"/><path d="M452 158 H484 M452 170 H484 M452 182 H472" stroke="#B9C2D6" stroke-width="5" stroke-linecap="round"/><path d="M366 80 Q408.0 30 450 60" stroke="#FF7A59" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><path d="M366 95 Q447.0 65 528 120" stroke="#FF7A59" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><path d="M366 110 Q403.0 80 440 168" stroke="#FF7A59" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><circle cx="366" cy="96" r="22" fill="#FF7A59"/><path d="M359 86 v8 M373 86 v8 M354 94 h24 v6 a12 12 0 0 1 -24 0z M366 112 v6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg></div>
+      <div class="chip a"><b><span class="tag">Skill</span>compte-rendu</b>« Fais le compte rendu de ces notes. » Décisions et actions en tableau, rien d'inventé.</div>
+      <div class="chip b"><b><span class="tag">Prompt</span>Briefing du jour</b>Prépare la journée de <em>[demain]</em> à partir de l'agenda et signale les conflits.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:40px}
+.egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--soft);border-radius:22px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{width:28px;height:28px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{margin:4px 0 0;padding-left:18px;font-size:15px;display:grid;gap:3px}
+.card li::marker{color:var(--coral)}
+@media(max-width:1050px){.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.exp .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.egrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="exp band" id="expertise">
+  <div class="wrap">
+    <div class="head">
+      <h2>Notre expertise, de l'idée à l'usage quotidien</h2>
+      <p class="lead">Nous partons de ce que vos équipes font chaque jour, pas de la technologie. L'objectif&nbsp;: des usages qui tiennent dans la durée, sans compétence technique.</p>
+    </div>
+    <div class="egrid">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#FF7A59" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M17.5 17.5 24 24"/></svg></div>
+        <h3>Diagnostic IA</h3>
+        <p>Un échange avec vos équipes pour repérer les tâches répétitives qui gagnent le plus à passer par l'IA.</p>
+        <ul><li>Cartographie des tâches</li><li>Priorités et gains attendus</li><li>Feuille de route</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#FF7A59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v6M18 4v6M6 10h16v4a8 8 0 0 1-16 0zM14 22v3"/></svg></div>
+        <h3>Mise en place de Claude</h3>
+        <p>Comptes, Projets partagés et connexion à votre messagerie, vos agendas et vos documents.</p>
+        <ul><li>Gmail ou Microsoft 365</li><li>Réglages de confidentialité</li><li>Bibliothèque de prompts</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#FF7A59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 14 5l11 5-11 5z"/><path d="M8 12.5V18c3.5 3 8.5 3 12 0v-5.5"/></svg></div>
+        <h3>Formation des équipes</h3>
+        <p>Des sessions pratiques sur les dossiers réels de vos collaborateurs, avec supports à garder.</p>
+        <ul><li>Assistantes et managers</li><li>En présentiel ou à distance</li><li>Supports aux couleurs du métier</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#FF7A59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="18" rx="3"/><path d="M9 11h10M9 15h10M9 19h6"/></svg></div>
+        <h3>Skills sur mesure</h3>
+        <p>Vos modèles de courriers, vos procédures et votre charte transformés en skills que Claude applique seul.</p>
+        <ul><li>Méthodes de votre entreprise</li><li>Demandes d'une phrase</li><li>Partage à toute l'équipe</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.case{background:var(--deep);color:#fff}
+.case .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.case .lead{color:#C9D0DE;margin-top:16px}
+.case .pic{border-radius:22px;overflow:hidden}
+.case .pic svg{display:block;width:100%;height:auto}
+.day{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.day::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:repeating-linear-gradient(90deg,var(--coral) 0 4px,transparent 4px 12px)}
+.day li{position:relative;padding:0 20px 0 0;display:flex;flex-direction:column;gap:8px}
+.day .h{position:relative;z-index:1;align-self:flex-start;background:var(--coral);color:var(--navy);font-weight:800;font-size:18px;border-radius:999px;padding:12px 16px;line-height:1;white-space:nowrap}
+.day h3{margin-top:10px}
+.day p{color:#C9D0DE;font-size:15px}
+.day a{margin-top:auto;padding-top:8px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.day a::before{content:"";width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10 8l8 5-8 5z' fill='%231E2A44'/%3E%3C/svg%3E") center/26px no-repeat}
+.day a:hover{color:var(--coral)}
+@media(max-width:900px){.case .top{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.day::before{display:none}}
+@media(max-width:520px){.day{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="case band" id="cas">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Cas concret&nbsp;: la journée d'une assistante de direction</h2>
+        <p class="lead">C'est le poste que nous montrons le plus en vidéo, parce qu'il concentre ce que l'IA fait bien&nbsp;: beaucoup de mails, un agenda chargé, des réunions à documenter, des courriers à rédiger. Chaque étape ci-dessous a sa démo.</p>
+      </div>
+      <div class="pic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img"><defs><clipPath id="clip-bienvenue"><rect width="640" height="240" rx="22"/></clipPath></defs><g clip-path="url(#clip-bienvenue)"><rect width="640" height="240" fill="#F3F5F9"/><ellipse cx="470" cy="110" rx="190" ry="95" fill="#FFD9CC" opacity="1"/><text x="500" y="210" font-family="Inter" font-weight="900" font-size="230" fill="#FF7A59" opacity="0.1">2</text><rect x="70" y="30" width="120" height="96" rx="8" fill="#FFFFFF" stroke="#DDE1EA" stroke-width="3"/><path d="M130 30 V126 M70 78 H190" stroke="#DDE1EA" stroke-width="3"/><circle cx="160" cy="56" r="12" fill="#FFD9CC"/><rect x="0" y="210" width="640" height="8" fill="#DDE1EA"/><rect x="296" y="70" width="12" height="86" rx="6" fill="#B9C2D6"/><rect x="294" y="150" width="72" height="11" rx="5" fill="#B9C2D6"/><rect x="326" y="161" width="8" height="49" fill="#B9C2D6"/><rect x="304" y="206" width="52" height="6" rx="3" fill="#B9C2D6"/><rect x="321" y="66" width="18" height="16" rx="5" fill="#F2C7A5"/><path d="M300 150 L300 96 Q300 78 318 78 L342 78 Q360 78 360 96 L360 150Z" fill="#FF7A59"/><circle cx="330" cy="52" r="20" fill="#F2C7A5"/><circle cx="326" cy="28" r="10" fill="#6B4226"/><path d="M309 54 A21 21 0 0 1 351 54 L351 48 A21 21 0 0 0 309 48Z" fill="#6B4226"/><path d="M308 56 A22 22 0 0 1 352 56 Q330 42 308 56Z" fill="#6B4226"/><path d="M354 92 Q373.0 164 392 146" stroke="#FF7A59" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="392" cy="146" r="7" fill="#F2C7A5"/><path d="M354 92 Q381.0 168 408 150" stroke="#FF7A59" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="408" cy="150" r="7" fill="#F2C7A5"/><rect x="250" y="150" width="310" height="12" rx="4" fill="#1E2A44"/><rect x="264" y="162" width="9" height="60" fill="#1E2A44"/><rect x="537" y="162" width="9" height="60" fill="#1E2A44"/><rect x="380" y="81.8" width="110" height="68.2" rx="7" fill="#1E2A44"/><rect x="389" y="90.8" width="92" height="50.2" rx="3" fill="#2E3D5E"/><rect x="398" y="101.8" width="49.5" height="6" rx="3" fill="#FF7A59"/><rect x="398" y="114.8" width="66.0" height="5" rx="2.5" fill="#B9C2D6"/><rect x="398" y="125.8" width="55.0" height="5" rx="2.5" fill="#B9C2D6"/><rect x="368" y="146" width="134" height="6" rx="3" fill="#B9C2D6"/><rect x="510" y="126" width="20" height="24" rx="4" fill="#FF7A59"/><path d="M530 132 q10 0 10 7 q0 7 -10 7" stroke="#FF7A59" stroke-width="4" fill="none"/><path d="M230 180 q-22 -20 -14 -48 q18 18 14 48Z" fill="#3F8F6B"/><path d="M230 180 q24 -14 22 -44 q-22 14 -22 44Z" fill="#57A882"/><path d="M216 178 L244 178 L240 210 L220 210Z" fill="#FF7A59"/><circle cx="560" cy="70" r="16" fill="#FF7A59"/><path d="M552.8 70 L558.4 76.08 L568.0 64.4" stroke="#FFFFFF" stroke-width="4.48" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="600" cy="104" r="11" fill="#1E2A44"/><path d="M595.05 104 L598.9 108.18 L605.5 100.15" stroke="#FFFFFF" stroke-width="3.08" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+    </div>
+    <ol class="day">
+      <li><span class="h">8 h 30</span><h3>La boîte mail triée</h3><p>Claude classe les mails par urgence et sort les trois priorités du jour.</p><a href="#videos" data-topic="mails">Voir la démo</a></li>
+      <li><span class="h">9 h 00</span><h3>Le briefing du dirigeant</h3><p>La journée sur une page, avec les conflits d'agenda et les dossiers liés.</p><a href="#videos" data-topic="agenda">Voir la démo</a></li>
+      <li><span class="h">14 h 30</span><h3>Le compte rendu</h3><p>Des notes brutes aux décisions et actions en tableau, sans rien inventer.</p><a href="#videos" data-topic="cr">Voir la démo</a></li>
+      <li><span class="h">17 h 00</span><h3>Courriers et relances</h3><p>Courriers officiels aux usages français et relances graduées, prêts à valider.</p><a href="#videos" data-topic="courrier">Voir la démo</a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.vids .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:32px}
+.plats{display:flex;gap:10px;flex-wrap:wrap}
+.plats a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px}
+.plats a:hover{border-color:var(--coral)}
+.plats i{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vcard{display:flex;flex-direction:column;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--soft);transition:transform .15s}
+.vcard:hover{transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--navy);color:#fff;padding:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.thumb .t2{position:absolute;right:-6%;bottom:-38%;font-size:150px;font-weight:900;line-height:1;color:var(--coral);opacity:.9}
+.thumb .lg{font-weight:800;font-size:14px;position:relative}
+.thumb .lg i{font-style:normal;color:var(--coral)}
+.thumb .tt{position:relative;font-weight:800;font-size:19px;line-height:1.12;max-width:75%;text-wrap:balance}
+.thumb .play{position:absolute;left:16px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.thumb .tt{margin-bottom:46px}
+.vcard .meta{padding:14px 16px 16px;display:grid;gap:4px}
+.vcard .meta b{font-size:15px;line-height:1.3}
+.vcard .meta span{font-size:13px;color:var(--muted);font-weight:600}
+.vcard.on{outline:3px solid var(--coral);outline-offset:3px}
+.vnote{margin-top:16px;font-size:14px;color:var(--muted)}
+@media(max-width:1050px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vids band" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Nos démos en vidéo</h2>
+        <p class="lead" style="margin-top:14px">Des formats courts&nbsp;: une tâche, un prompt, le résultat à l'écran.</p>
+      </div>
+      <nav class="plats" aria-label="Nos chaînes">
+        <a href="https://www.youtube.com/@ai2moi" target="_blank" rel="noopener">YouTube <i>ai2moi</i></a>
+        <a href="https://www.tiktok.com/@ai2moi" target="_blank" rel="noopener">TikTok <i>@ai2moi</i></a>
+        <a href="https://www.instagram.com/ai2moi.off" target="_blank" rel="noopener">Instagram <i>@ai2moi.off</i></a>
+      </nav>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="vnote">Chaque vignette ouvre la vidéo sur la plateforme indiquée.</p>
+  </div>
+</section>
+
+<style>
+.method{background:var(--tint)}
+.method .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:0 0 28px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--coral);font-weight:900;font-size:26px;display:grid;place-items:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:27px;top:60px;bottom:4px;width:2px;background:var(--line)}
+.steps h3{margin-top:8px}
+.steps p{color:var(--muted);margin-top:6px}
+.steps small{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--cd)}
+@media(max-width:860px){.method .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="method band" id="methode">
+  <div class="wrap">
+    <div>
+      <h2>Une méthode simple, en trois temps</h2>
+      <p class="lead" style="margin-top:16px">Vous savez à chaque étape ce qui est fait, par qui et avec quelles données. Rien n'est connecté sans votre accord.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Premier échange</h3><p>Vous nous décrivez votre équipe, vos outils et les tâches qui prennent le plus de temps. Nous vous disons franchement ce que l'IA peut faire, et ce qu'elle ne fera pas.</p><small>Gratuit, sans engagement</small></div></li>
+      <li><div><h3>Diagnostic et plan</h3><p>Nous observons les tâches avec vos équipes, nous choisissons les cas d'usage prioritaires et nous fixons les règles de confidentialité.</p><small>Livrable&nbsp;: la feuille de route</small></div></li>
+      <li><div><h3>Mise en place et formation</h3><p>Nous configurons Claude, nous créons vos prompts et vos skills, puis nous formons les équipes sur leurs vrais dossiers.</p><small>Livrables&nbsp;: outils configurés et supports</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.side{position:sticky;top:96px;display:grid;gap:18px}
+.mailcard{background:var(--navy);color:#fff;border-radius:22px;padding:26px 24px;position:relative;overflow:hidden}
+.mailcard p{color:#C9D0DE;font-size:15px}
+.mailcard .addr{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:800;color:#fff;text-decoration:none;margin:8px 0 2px;overflow-wrap:anywhere}
+.mailcard .m2{position:absolute;right:-20px;bottom:-90px;font-size:230px;font-weight:900;line-height:1;color:var(--coral);opacity:.14;pointer-events:none}
+form{background:var(--soft);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-weight:700;font-size:15px;padding:0}
+.f label i,.f legend i{color:var(--cd);font-style:normal}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--coral);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 30%,transparent)}
+fieldset{border:0;margin:0;padding:0}
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.needs label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);font-weight:600;font-size:15px;cursor:pointer}
+.needs input{width:18px;height:18px;min-height:0;accent-color:#FF7A59;padding:0}
+.needs label:has(input:checked){border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,var(--field))}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.consent input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:#FF7A59;flex:none}
+.err{color:var(--cd);font-size:14px;font-weight:600;min-height:0}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--cd)}
+.done{background:var(--navy);color:#fff;border-radius:22px;padding:32px 28px;display:none}
+.done h3{font-size:24px}
+.done p{color:#C9D0DE;margin-top:10px}
+.done.show{display:block}
+form .sub{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+form .sub small{color:var(--muted);font-size:14px}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="side">
+      <h2>Parlons de votre projet</h2>
+      <p class="lead">Laissez vos coordonnées et quelques mots sur votre besoin&nbsp;: nous vous recontactons pour un premier échange, gratuit et sans engagement.</p>
+      <div class="mailcard">
+        <div class="m2" aria-hidden="true">2</div>
+        <p>Vous préférez écrire directement&nbsp;?</p>
+        <a class="addr" href="mailto:contact@ai2moi.fr">contact@ai2moi.fr</a>
+      </div>
+    </div>
+    <div>
+      <form id="lead" novalidate>
+        <div class="row2">
+          <div class="f"><label for="nom">Nom et prénom <i>*</i></label><input id="nom" name="nom" autocomplete="name" required><span class="err" id="e-nom"></span></div>
+          <div class="f"><label for="societe">Entreprise <i>*</i></label><input id="societe" name="societe" autocomplete="organization" required><span class="err" id="e-societe"></span></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="email">E-mail professionnel <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+          <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="poste">Votre fonction</label><input id="poste" name="poste" autocomplete="organization-title"></div>
+          <div class="f"><label for="taille">Taille de l'entreprise</label>
+            <select id="taille" name="taille"><option value="">Choisir</option><option>1 à 9 salariés</option><option>10 à 49 salariés</option><option>50 à 249 salariés</option><option>250 salariés et plus</option></select></div>
+        </div>
+        <fieldset class="f">
+          <legend>Votre besoin</legend>
+          <div class="needs" id="needs">
+            <label><input type="checkbox" name="besoin" value="Diagnostic IA">Diagnostic IA</label>
+            <label><input type="checkbox" name="besoin" value="Mise en place de Claude">Mise en place de Claude</label>
+            <label><input type="checkbox" name="besoin" value="Formation des équipes">Formation</label>
+            <label><input type="checkbox" name="besoin" value="Skills sur mesure">Skills sur mesure</label>
+            <label><input type="checkbox" name="besoin" value="Je ne sais pas encore">Je ne sais pas encore</label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Par exemple : nous sommes 3 assistantes de direction et passons nos matinées sur les mails…"></textarea></div>
+        <label class="consent"><input type="checkbox" id="rgpd" required><span>J'accepte qu'ai2moi utilise ces informations pour me recontacter au sujet de ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins. <i style="color:var(--cd);font-style:normal">*</i></span></label>
+        <span class="err" id="e-rgpd"></span>
+        <div class="sub"><button class="btn btn-c" type="submit" id="send">Être recontacté</button><small>* champs obligatoires</small></div>
+        <span class="err" id="e-send"></span>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+        <h3 id="done-t">Merci, votre demande est prête</h3>
+        <p id="done-p"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#AEB7C9;font-size:14px;padding:30px max(5vw,16px)}
+.foot .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}
+.foot .logo{font-size:20px}
+.foot nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-left:auto}
+.foot a{color:#C9D0DE;text-decoration:none}
+.foot a:hover{color:#fff}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#top">ai<span class="w2">2</span>moi</a>
+    <span>© 2026 ai2moi · Conseil et formation à l'IA pour les entreprises</span>
+    <nav>
+      <a href="https://www.youtube.com/@ai2moi" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@ai2moi" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/ai2moi.off" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:contact@ai2moi.fr">contact@ai2moi.fr</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  /* ====== À PERSONNALISER ======
+     VIDEOS : remplacez chaque url par le lien de la vidéo publiée.
+     Tant qu'une vidéo n'a pas son lien, la vignette ouvre la chaîne de la plateforme.
+     FORM_ENDPOINT : collez ici l'adresse d'envoi de votre formulaire Brevo
+     (attribut action du formulaire intégré Brevo). Vide = la demande s'ouvre
+     dans la messagerie du visiteur, adressée à contact@ai2moi.fr. */
+  const CHANNELS = { YouTube: 'https://www.youtube.com/@ai2moi', TikTok: 'https://www.tiktok.com/@ai2moi', Instagram: 'https://www.instagram.com/ai2moi.off' };
+  const VIDEOS = [
+    { topic: 'mails', title: 'Trier sa boîte mail avec Claude', platform: 'YouTube', format: 'Démo', url: '' },
+    { topic: 'agenda', title: 'Le briefing du dirigeant en 1 minute', platform: 'TikTok', format: 'Short', url: '' },
+    { topic: 'cr', title: 'Des notes au compte rendu', platform: 'Instagram', format: 'Reel', url: '' },
+    { topic: 'courrier', title: 'Courriers et relances à la française', platform: 'YouTube', format: 'Démo', url: '' }
+  ];
+  const FORM_ENDPOINT = '';
+  const CONTACT = 'contact@ai2moi.fr';
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const grid = document.getElementById('vgrid');
+  grid.innerHTML = VIDEOS.map(v => {
+    const href = v.url || CHANNELS[v.platform] || CHANNELS.YouTube;
+    return `<a class="vcard" id="v-${esc(v.topic)}" href="${esc(href)}" target="_blank" rel="noopener">
+      <div class="thumb"><span class="lg">ai<i>2</i>moi</span><span class="tt">${esc(v.title)}</span>
+        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#1E2A44"/></svg></span>
+        <span class="t2" aria-hidden="true">2</span></div>
+      <div class="meta"><b>${esc(v.title)}</b><span>${esc(v.platform)} · ${esc(v.format)}</span></div></a>`;
+  }).join('');
+
+  for (const a of document.querySelectorAll('.day a[data-topic]')) {
+    a.addEventListener('click', () => {
+      const card = document.getElementById('v-' + a.dataset.topic);
+      if (!card) return;
+      for (const c of grid.children) c.classList.remove('on');
+      card.classList.add('on');
+      setTimeout(() => card.classList.remove('on'), 2600);
+    });
+  }
+
+  const form = document.getElementById('lead');
+  const done = document.getElementById('done');
+  const setErr = (id, msg) => {
+    const el = document.getElementById('e-' + id);
+    if (el) el.textContent = msg;
+    const f = document.getElementById(id);
+    if (f) f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+  const check = () => {
+    let ok = true;
+    const v = id => document.getElementById(id).value.trim();
+    if (!v('nom')) { setErr('nom', 'Indiquez votre nom.'); ok = false; } else setErr('nom', '');
+    if (!v('societe')) { setErr('societe', 'Indiquez votre entreprise.'); ok = false; } else setErr('societe', '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { setErr('email', 'Indiquez un e-mail valide.'); ok = false; } else setErr('email', '');
+    if (!document.getElementById('rgpd').checked) { setErr('rgpd', 'Merci de cocher cette case pour être recontacté.'); ok = false; } else setErr('rgpd', '');
+    return ok;
+  };
+  const summary = () => {
+    const d = new FormData(form);
+    const needs = d.getAll('besoin').join(', ') || 'non précisé';
+    return [
+      'Nom : ' + (d.get('nom') || ''), 'Entreprise : ' + (d.get('societe') || ''),
+      'E-mail : ' + (d.get('email') || ''), 'Téléphone : ' + (d.get('tel') || ''),
+      'Fonction : ' + (d.get('poste') || ''), 'Taille : ' + (d.get('taille') || ''),
+      'Besoin : ' + needs, '', 'Message :', d.get('message') || ''
+    ].join('\n');
+  };
+  const finish = (title, text) => {
+    document.getElementById('done-t').textContent = title;
+    document.getElementById('done-p').textContent = text;
+    form.style.display = 'none';
+    done.classList.add('show');
+    done.focus();
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    setErr('send', '');
+    if (!check()) { form.querySelector('[aria-invalid=true]')?.focus(); return; }
+    const btn = document.getElementById('send');
+    if (FORM_ENDPOINT) {
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      try {
+        await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+        finish('Merci, votre demande est envoyée', 'Nous revenons vers vous pour fixer un premier échange.');
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Être recontacté';
+        setErr('send', "L'envoi n'a pas abouti. Réessayez ou écrivez-nous à " + CONTACT + '.');
+      }
+      return;
+    }
+    const subject = 'Demande de contact ai2moi : ' + document.getElementById('societe').value.trim();
+    location.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary());
+    finish('Votre demande est prête à partir', 'Votre messagerie s’ouvre avec votre demande pré-remplie : il ne reste qu’à l’envoyer. Si rien ne s’ouvre, écrivez-nous à ' + CONTACT + '.');
+  });
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(); });
+}
+</script>
+</body>
+</html>
